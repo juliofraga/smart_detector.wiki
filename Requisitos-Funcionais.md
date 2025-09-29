@@ -3,6 +3,39 @@
 O **Smart Detector** possui os seguintes requisitos funcionais:
 
 - **RF001 – Cadastro de Usuário**
+<html>
+<head>
+	
+	<title></title>
+	<meta name="generator" content="LibreOffice 7.4.1.2 (Windows)"/>
+	<style type="text/css">
+		@page { size: 21cm 29.7cm; margin: 2cm }
+		p { color: #000000; text-align: left; orphans: 2; widows: 2; margin-bottom: 0.21cm; direction: ltr; background: transparent }
+		p.western { font-family: "Times New Roman", sans-serif; font-size: 12pt; so-language: en-US }
+		p.cjk { font-family: "Times New Roman"; font-size: 12pt; so-language: ja-JP }
+		p.ctl { font-family: "Times New Roman"; font-size: 12pt; so-language: ar-SA }
+		a:visited { color: #800080; text-decoration: underline }
+		a:link { color: #257c9f; text-decoration: none }
+		a.western:link { font-family: "Tahoma", sans-serif; font-size: 8pt }
+		a.cjk:link { font-size: 8pt }
+		a.ctl:link { font-family: "Tahoma"; font-size: 8pt }
+	</style>
+</head>
+<body lang="en-US" text="#000000" link="#257c9f" vlink="#800080" dir="ltr">
+
+ID | TIPO | PRIORIDADE
+-- | -- | --
+RF001 | Funcional | Alta
+TÍTULO
+Cadastro de 			Usuário
+DESCRIÇÃO
+O sistema 			deve permitir que um novo usuário seja cadastrado, fornecendo 			nome, e-mail, senha e perfil (usuário ou administrador). O e-mail 			deve ser único, portanto, não podem haver e-mails duplicados no 			sistema.
+CRITÉRIOS 			DE ACEITAÇÃO
+Usuário 				preenche todos os campos e após submetê-los, o usuário é 				cadastrado com sucesso. 				Usuário 				preenche todos os campos e após submetê-los, o sistema exibe um 				alerta, caso o e-mail já exista, não permitindo que o usuário 				seja cadastrado.
+
+
+</body>
+</html>
 - **RF002 – Edição de Usuário**
 - **RF003 – Exclusão de Usuário**
 - **RF004 – Consulta de Usuários**
