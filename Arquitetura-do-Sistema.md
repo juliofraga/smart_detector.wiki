@@ -8,9 +8,18 @@ O **Smart Detector** é composto por:
 - **Serviço Externo (IDS)**: responsável por fornecer os eventos (não implementado aqui).
 
 ## 🔹 Diagramas incluídos:
-- Caso de Uso  
-- Sequência  
-- Componentes  
-- Classes  
+- Caso de Uso
+<img width="600" height="580" alt="image" src="https://github.com/user-attachments/assets/ba6bae6f-0e8f-40d6-82e6-80bf92b1f297" />
 
-Todos os diagramas estão disponíveis no [Documento de Visão](https://github.com/user-attachments/files/22607487/Documento.de.Visao.-.Smart.Detector.docx)
+- Sequência
+<img width="800" height="1200" alt="image" src="https://github.com/user-attachments/assets/4a1d56f8-d24c-4b3e-a63a-23e99221e6fc" />
+
+- Componentes
+<img width="750" height="650" alt="image" src="https://github.com/user-attachments/assets/2133f8eb-53d7-4334-8b76-92355849838d" />
+
+- Classes
+<img width="800" height="680" alt="image" src="https://github.com/user-attachments/assets/a6ce80b0-dccb-4b51-bcd7-1c2b93d57314" />
+
+
+
+Todos os diagramas estão também disponíveis no [Documento de Visão](https://github.com/user-attachments/files/22607487/Documento.de.Visao.-.Smart.Detector.docx)
