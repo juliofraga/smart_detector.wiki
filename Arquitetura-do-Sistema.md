@@ -13,4 +13,4 @@ O **Smart Detector** é composto por:
 - Componentes  
 - Classes  
 
-Todos os diagramas estão disponíveis em `/docs/` no repositório.
+Todos os diagramas estão disponíveis no [Documento de Visão](https://github.com/user-attachments/files/22607487/Documento.de.Visao.-.Smart.Detector.docx)
