@@ -14,4 +14,4 @@ Os protótipos do **Smart Detector** incluem:
 - Cadastro de Classificação de Risco
 <img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/b8279329-1191-473b-a04e-57a959b45e14" />
 
-Todos os protótipos estão também disponíveis no [Documento de Visão](https://github.com/user-attachments/files/22607487/Documento.de.Visao.-.Smart.Detector.docx)
+Todos os protótipos estão também disponíveis no [Documento de Visão](https://docs.google.com/document/d/1P7r6BGtwZaRl5AAXQsSczsxB3UWC3Qzr/edit?usp=drive_link&ouid=108593861321601844373&rtpof=true&sd=true)
