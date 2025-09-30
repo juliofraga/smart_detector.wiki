@@ -22,4 +22,4 @@ O **Smart Detector** é composto por:
 
 
 
-Todos os diagramas estão também disponíveis no [Documento de Visão](https://github.com/user-attachments/files/22607487/Documento.de.Visao.-.Smart.Detector.docx)
+Todos os diagramas estão também disponíveis no [Documento de Visão](https://docs.google.com/document/d/1P7r6BGtwZaRl5AAXQsSczsxB3UWC3Qzr/edit?usp=drive_link&ouid=108593861321601844373&rtpof=true&sd=true)
