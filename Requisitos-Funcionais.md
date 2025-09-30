@@ -17,4 +17,4 @@ O **Smart Detector** possui os seguintes requisitos funcionais:
 - **RF013 – Cadastro de Classificação de Risco**
 - **RF014 – Cadastro de Tipo de Ameaça**
 
-Cada requisito possui critérios de aceitação documentados no [Documento de Visão](https://github.com/user-attachments/files/22607487/Documento.de.Visao.-.Smart.Detector.docx)
+Cada requisito possui critérios de aceitação documentados no [Documento de Visão](https://docs.google.com/document/d/1P7r6BGtwZaRl5AAXQsSczsxB3UWC3Qzr/edit?usp=drive_link&ouid=108593861321601844373&rtpof=true&sd=true)
