@@ -8,4 +8,5 @@ Aqui você encontrará informações detalhadas sobre requisitos, arquitetura, b
 - [Requisitos Não Funcionais](./Requisitos-Nao-Funcionais)
 - [Arquitetura do Sistema](./Arquitetura-do-Sistema)
 - [Banco de Dados](./Banco-de-Dados)
-- [Protótipos](./Prototipos)
+- [Protótipos](./Protótipos)
+- [Otimizações](./Otimizações)
