@@ -2,6 +2,7 @@ No cenário anterior, o frontend fazia requisição para o backend verificar se 
 
 <img width="882" height="440" alt="image" src="https://github.com/user-attachments/assets/1259fbd5-b091-4153-97ad-e5786a80d64b" />
 
+
 Após a implementação do WebSocket, o processo ficou da seguinte maneira: assim que um evento de anomalia é inserido no sistema, a controller EventController processa essa nova informação e envia para o backend o novo dado inserido, que por sua vez recebe essa informação e atualiza os dados em tela.
 
 <img width="882" height="440" alt="image" src="https://github.com/user-attachments/assets/bd6be6f3-36d8-4622-8495-9239fc5bebc2" />
