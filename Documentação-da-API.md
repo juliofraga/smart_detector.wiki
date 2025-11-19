@@ -432,7 +432,7 @@ N/A
 
 > Exemplo de chamada
 
-`curl --location --request PATCH 'http://localhost:8000/api/v1/llm/5' \`
+`curl --location --request PATCH 'http://your_address/api/v1/llm/5' \`
 `--header 'Authorization: Bearer <token>' \`
 `--header 'Content-Type: application/x-www-form-urlencoded' \`
 `--data-urlencode 'name=LLM Teste' \`
