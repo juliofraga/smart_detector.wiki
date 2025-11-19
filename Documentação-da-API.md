@@ -5,6 +5,184 @@ Veja abaixo a lista dos módulos/serviços que estão disponíveis para consumo 
 ## Cadastro de LLM's
 
 ## Classificação de Risco
+> ### Criar
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|POST|/api/v1/classification/|Cria nova classificação de risco|
+> Parâmetros
+
+|Campo|Tipo|Observação|
+|-----|-----|-----|
+|description|string(100)||
+|visual_style|string(45)|Valores aceitos: primary, secondary, success, danger, warning, info, light, dark|
+
+> Exemplo de chamada
+
+`curl --location 'http://your_address/api/v1/classification' \`
+`--header 'Authorization: Bearer <token>' \`
+`--header 'Content-Type: application/x-www-form-urlencoded' \`
+`--data-urlencode 'description=Muito Alto' \`
+`--data-urlencode 'visual_style=danger'`
+
+> Retorno esperado
+
+`{`
+    `"description": "Muito Alto",`
+    `"visual_style": "danger",`
+    `"updated_at": "2025-11-19T21:46:45.000000Z",`
+    `"created_at": "2025-11-19T21:46:45.000000Z",`
+    `"id": 18`
+`}`
+***
+> ### Listar
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|GET|/api/v1/classification/|Retorna classificações de risco em paginação|
+> Parâmetros
+
+N/A
+
+> Exemplo de chamada
+
+`curl --location 'http://your_address/api/v1/classification/' \`
+`--header 'Authorization: Bearer <token>'`
+
+> Retorno esperado
+
+`{`
+    `"current_page": 1,`
+    `"data": [`
+        `{`
+            `"id": 1,`
+            `"description": "Baixo",`
+            `"visual_style": "success",`
+            `"created_at": "2025-09-16T20:47:20.000000Z",`
+            `"updated_at": "2025-10-29T03:19:54.000000Z"`
+        `},`
+        `{`
+            `"id": 2,`
+            `"description": "Médio",`
+            `"visual_style": "warning",`
+            `"created_at": "2025-09-16T20:56:33.000000Z",`
+            `"updated_at": "2025-09-16T20:56:33.000000Z"`
+        `},`
+        `{`
+            `"id": 3,`
+            `"description": "Alto",`
+            `"visual_style": "danger",`
+            `"created_at": "2025-09-16T20:56:44.000000Z",`
+            `"updated_at": "2025-09-16T20:56:44.000000Z"`
+        `}`
+    `],`
+    `"first_page_url": "http://your_address/api/v1/classification?page=1",`
+    `"from": 1,`
+    `"last_page": 2,`
+    `"last_page_url": "http://your_address/api/v1/classification?page=2",`
+    `"links": [`
+        `{`
+            `"url": null,`
+            `"label": "&laquo; Previous",`
+            `"active": false`
+        `},`
+        `{`
+            `"url": "http://your_address/api/v1/classification?page=1",`
+            `"label": "1",`
+            `"active": true`
+        `},`
+        `{`
+            `"url": "http://your_address/api/v1/classification?page=2",`
+            `"label": "2",`
+            `"active": false`
+        `},`
+        `{`
+            `"url": "http://your_address/api/v1/classification?page=2",`
+            `"label": "Next &raquo;",`
+            `"active": false`
+        `}`
+    `],`
+    `"next_page_url": "http://your_address/api/v1/classification?page=2",`
+    `"path": "http://localhost:8000/api/v1/classification",`
+    `"per_page": 3,`
+    `"prev_page_url": null,`
+    `"to": 3,`
+    `"total": 4`
+`}`
+***
+> ### Atualizar
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|PATCH|/api/v1/classification/{id}|Atualiza classificação de risco filtrando por ID|
+> Parâmetros
+
+|Campo|Tipo|Observação|
+|-----|-----|-----|
+|description|string(100)||
+|visual_style|string(45)|Valores aceitos: primary, secondary, success, danger, warning, info, light, dark|
+
+> Exemplo de chamada
+
+`curl --location --request PATCH 'http://your_address/api/v1/classification/18' \`
+`--header 'Authorization: Bearer <token>' \`
+`--header 'Content-Type: application/x-www-form-urlencoded' \`
+`--data-urlencode 'description=Muito Baixo' \`
+`--data-urlencode 'visual_style=success'`
+
+> Retorno esperado
+
+`{`
+    `"message": "Registro atualizado com sucesso"`
+`}`
+***
+> ### Deletar
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|DELETE|/api/v1/classification/{id}|Deleta classificação de risco filtrando por ID|
+> Parâmetros
+
+N/A
+
+> Exemplo de chamada
+
+`curl --location --request DELETE 'http://your_address/api/v1/classification/18' \`
+`--header 'Authorization: Bearer <token>'`
+
+> Retorno esperado
+
+`{`
+    `"message": "Registro deletado com sucesso"`
+`}`
+***
+> ### Obter Informações do Usuário
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|POST|/api/v1/me|Retorna informações do usuário logado|
+> Parâmetros
+
+N/A
+
+> Exemplo de chamada
+
+`curl --location 'http://localhost:8000/api/v1/me' \`
+`--header 'Authorization: Bearer <token>'`
+
+> Retorno esperado
+
+`{`
+    `"id": 1,`
+    `"profiles_id": 1,`
+    `"name": "Administrador",`
+    `"email": "admin@smartdetector.com",`
+    `"updated_pass": 1,`
+    `"last_access": "2025-11-19 17:25:05",`
+    `"created_at": "2025-09-03T23:16:30.000000Z",`
+    `"updated_at": "2025-11-19T20:25:05.000000Z"`
+`}`
+***
 
 ## Eventos de Anomalias
 > ### Criar
