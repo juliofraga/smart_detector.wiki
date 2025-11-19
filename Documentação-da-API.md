@@ -236,7 +236,7 @@ N/A
     `"pricing_completion_token": "100",`
     `"notes": "Teste",`
     `"api_base_url": "https://www.teste.com/api",`
-    `"api_key": "eyJpdiI6IjQxekkwNDM1NTR1UU9ldWgvc21DeXc9PSIsInZhbHVlIjoiZmJjMlpic05jVXRYNCtSUkl6MTY4QT09IiwibWFjIjoiZmY3NGI0ZWU2YTFiNDBlMTUyOWVkOTJkM2Y1MjczMDcwNmUxMDA3ODdmYmEyN2RhNjMyMmNjN2Y2NWRjZWI2MSIsInRhZyI6IiJ9",`
+    `"api_key": "encoded_key",`
     `"updated_at": "2025-11-19T22:35:29.000000Z",`
     `"created_at": "2025-11-19T22:35:29.000000Z",`
     `"id": 5`
@@ -267,7 +267,7 @@ N/A
             `"provider": "OpenAI",`
             `"model_id": "gpt-4o-mini",`
             `"api_base_url": "https://api.openai.com/v1/responses",`
-            `"api_key": "eyJpdiI6IklvMUhWakhQYjRkNmpGbDBtUEx6MHc9PSIsInZhbHVlIjoiN3pIcnR4WWI0d2h3ejJRZitLQWUzV2JrYnExUDBKWjJkM0M1WVpIaXJpYTFQblhxRGtITHBQTW1Rak9veUdhRks4TXEzbE4zK29JNlZLRVRncGVUUFd4TXR0TFk4MGp6TlhrU1VyL3NIbUFEeFR2YnduSW9VUFZyUjAvM3VxeGJvR0xPR2F4OEhOQzlHdjkyWXBTeUVFN1RtT252S2lSVERvK0M3Qmg4Y2FLR0s4aUR0eG5lVzAweFFGN0x0T0RmWjBUTDNRU2JlbytEVFd1a3Nib0NGc254cXMzQVZCbzZwS1RCRzZEaURTUT0iLCJtYWMiOiJjN2Y0ZGFlZTk4ZDg1ZThiNTllYzg4ZDEzM2JjODc4ODZhMmYwOTVjMjA1NjI2ZWE2MWRjMTU1NzU4ODQ2ZTMwIiwidGFnIjoiIn0=",`
+            `"api_key": "encoded_key",`
             `"max_tokens": 100,`
             `"default_temperature": "0.00",`
             `"context_length": 100,`
@@ -284,7 +284,7 @@ N/A
             `"provider": "Google",`
             `"model_id": "gemini-1.5-pro",`
             `"api_base_url": "https://generativelanguage.googleapis.com/v1beta",`
-            `"api_key": "eyJpdiI6IlRFeTM3VHE0ZkFzUWFTeUdSdUszZnc9PSIsInZhbHVlIjoiR21tVTN0bGo1emhtOVE1SjZGSUlNQT09IiwibWFjIjoiZjNlODI2NWJkNzYxNTkzNTI4YjNhM2I4MDUwNGY1N2FkZWM4MTIxMGQ5MGU3ZjQwNTgwZGUxMzQ2NjA5OWM5MCIsInRhZyI6IiJ9",`
+            `"api_key": "encoded_key",`
             `"max_tokens": 100,`
             `"default_temperature": "0.10",`
             `"context_length": 100,`
@@ -301,7 +301,7 @@ N/A
             `"provider": "Teste",`
             `"model_id": "model_teste",`
             `"api_base_url": "https://www.teste.com/api",`
-            `"api_key": "eyJpdiI6IjQxekkwNDM1NTR1UU9ldWgvc21DeXc9PSIsInZhbHVlIjoiZmJjMlpic05jVXRYNCtSUkl6MTY4QT09IiwibWFjIjoiZmY3NGI0ZWU2YTFiNDBlMTUyOWVkOTJkM2Y1MjczMDcwNmUxMDA3ODdmYmEyN2RhNjMyMmNjN2Y2NWRjZWI2MSIsInRhZyI6IiJ9",`
+            `"api_key": "encoded_key",`
             `"max_tokens": 10,`
             `"default_temperature": "0.10",`
             `"context_length": 10,`
@@ -396,7 +396,7 @@ N/A
         `"provider": "OpenAI",`
         `"model_id": "gpt-4o-mini",`
         `"api_base_url": "https://api.openai.com/v1/responses",`
-        `"api_key": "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",`
+        `"api_key": "api_key",`
         `"max_tokens": 100,`
         `"default_temperature": "0.00",`
         `"context_length": 100,`
