@@ -156,33 +156,6 @@ N/A
     `"message": "Registro deletado com sucesso"`
 `}`
 ***
-> ### Obter Informações do Usuário
-
-| Método | Rota | O que faz? |
-|------------|------------|------------|
-|POST|/api/v1/me|Retorna informações do usuário logado|
-> Parâmetros
-
-N/A
-
-> Exemplo de chamada
-
-`curl --location 'http://localhost:8000/api/v1/me' \`
-`--header 'Authorization: Bearer <token>'`
-
-> Retorno esperado
-
-`{`
-    `"id": 1,`
-    `"profiles_id": 1,`
-    `"name": "Administrador",`
-    `"email": "admin@smartdetector.com",`
-    `"updated_pass": 1,`
-    `"last_access": "2025-11-19 17:25:05",`
-    `"created_at": "2025-09-03T23:16:30.000000Z",`
-    `"updated_at": "2025-11-19T20:25:05.000000Z"`
-`}`
-***
 
 ## Eventos de Anomalias
 > ### Criar
