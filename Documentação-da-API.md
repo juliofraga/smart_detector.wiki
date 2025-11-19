@@ -285,7 +285,7 @@ N/A
         `}`
     `],`
     `"next_page_url": "http://your_address/api/v1/classification?page=2",`
-    `"path": "http://localhost:8000/api/v1/classification",`
+    `"path": "http://your_address/api/v1/classification",`
     `"per_page": 3,`
     `"prev_page_url": null,`
     `"to": 3,`
@@ -949,7 +949,7 @@ N/A
 
 > Exemplo de chamada
 
-`curl --location --request PATCH 'http://localhost:8000/api/v1/user/30' \`
+`curl --location --request PATCH 'http://your_address/api/v1/user/30' \`
 `--header 'Authorization: Bearer <token>' \`
 `--header 'Content-Type: application/x-www-form-urlencoded' \`
 `--data-urlencode 'name=User Teste' \`
@@ -995,7 +995,7 @@ N/A
 
 > Exemplo de chamada
 
-`curl --location 'http://localhost:8000/api/v1/me' \`
+`curl --location 'http://your_address/api/v1/me' \`
 `--header 'Authorization: Bearer <token>'`
 
 > Retorno esperado
