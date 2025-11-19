@@ -9,7 +9,7 @@ Veja abaixo a lista dos módulos/serviços que estão disponíveis para consumo 
 ## Eventos de Anomalias
 
 ## Login
-> ### LOGAR
+> ### Logar
 
 | Método | Rota | O que faz? |
 |------------|------------|------------|
