@@ -7,6 +7,198 @@ Veja abaixo a lista dos módulos/serviços que estão disponíveis para consumo 
 ## Classificação de Risco
 
 ## Eventos de Anomalias
+> ### Criar
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|POST|/api/v1/event/|Cria novo evento|
+> Parâmetros
+
+|Campo|Tipo|Observação|
+|-----|-----|-----|
+|description|text(65535)||
+|ip_address|string(15)||
+|type|text(65535)||
+|classification|string(100)||
+|event_date_time|timestamp|2025-11-18T18:55:20Z|
+|intrusion_normal|string(10)|Valores aceitos: Intrusion, Normal ou ''|
+
+* Obs.: Os campos acima são os parâmetros padrões do sistema, se você cadastrar novos atributos de eventos, deve informá-los nessa chamada com o nome do campo que você criou e o valor, para que eles possam ser adicionados ao evento de anomalia.
+
+> Exemplo de chamada
+
+`curl --location 'http://your_address/api/v1/event/' \`
+`--header 'Authorization: Bearer <token>' \`
+`--header 'Content-Type: application/x-www-form-urlencoded' \`
+`--data-urlencode 'description=Event Test' \`
+`--data-urlencode 'ip_address=192.168.0.250' \`
+`--data-urlencode 'type=Brute Force' \`
+`--data-urlencode 'classification=Alto' \`
+`--data-urlencode 'analysys=Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.' \`
+`--data-urlencode 'event_date_time=2025-11-18T18:55:20Z'`
+
+> Retorno esperado
+
+`{`
+    `"description": "Event Test",`
+    `"ip_address": "192.168.0.250",`
+    `"event_date_time": "2025-11-18T21:55:20.000000Z",`
+    `"intrusion_normal": "Intrusion",`
+    `"classifications_id": 3,`
+    `"analysys_id": 1469,`
+    `"types_id": 1,`
+    `"created_at": "2025-11-19T21:15:45.000000Z",`
+    `"id": 1568,`
+    `"classification": {`
+        `"id": 3,`
+        `"description": "Alto",`
+        `"visual_style": "danger",`
+        `"created_at": "2025-09-16T20:56:44.000000Z",`
+        `"updated_at": "2025-09-16T20:56:44.000000Z"`
+    `},`
+    `"analysys": {`
+        `"id": 1469,`
+        `"description": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.",`
+        `"created_at": "2025-11-19T21:15:45.000000Z",`
+        `"updated_at": "2025-11-19T21:15:45.000000Z"`
+    `},`
+    `"type": {`
+        `"id": 1,`
+        `"description": "Brute Force",`
+        `"created_at": "2025-09-17T01:11:49.000000Z",`
+        `"updated_at": "2025-10-29T03:21:53.000000Z"`
+    `}`
+`}`
+***
+> ### Listar
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|GET|/api/v1/user/|Retorna usuários em paginação|
+> Parâmetros
+
+N/A
+
+> Exemplo de chamada
+
+`curl --location 'http://your_address/api/v1/user/' \`
+`--header 'Authorization: Bearer <token>'`
+
+> Retorno esperado
+
+`{`
+    `"current_page": 1,`
+    `"data": [`
+        `{`
+            `"id": 10,`
+            `"profiles_id": 1,`
+            `"name": "AAA testando",`
+            `"email": "aaa@aaa.com",`
+            `"updated_pass": 1,`
+            `"last_access": "2025-10-31 07:48:24",`
+            `"created_at": "2025-09-08T23:03:38.000000Z",`
+            `"updated_at": "2025-10-31T10:48:24.000000Z",`
+            `"profile": {`
+                `"id": 1,`
+                `"description": "Administrador",`
+                `"created_at": "2025-09-16T04:29:48.000000Z",`
+                `"updated_at": "2025-09-16T04:29:48.000000Z"`
+            `}`
+        `},`
+        `{`
+            `"id": 24,`
+            `"profiles_id": 2,`
+            `"name": "aaaaa",`
+            `"email": "aaaa@skposapoasosao.com",`
+            `"updated_pass": 0,`
+            `"last_access": null,`
+            `"created_at": "2025-09-17T21:04:12.000000Z",`
+            `"updated_at": "2025-11-12T23:56:55.000000Z",`
+            `"profile": {`
+                `"id": 2,`
+                `"description": "Usuário",`
+                `"created_at": "2025-09-16T04:29:57.000000Z",`
+                `"updated_at": "2025-09-16T04:29:57.000000Z"`
+            `}`
+        `},`
+        `{`
+            `"id": 31,`
+            `"profiles_id": 2,`
+            `"name": "aaatestewwww",`
+            `"email": "aateste@aaaa.com",`
+            `"updated_pass": 0,`
+            `"last_access": null,`
+            `"created_at": "2025-11-12T23:55:38.000000Z",`
+            `"updated_at": "2025-11-12T23:55:45.000000Z",`
+            `"profile": {`
+                `"id": 2,`
+                `"description": "Usuário",`
+                `"created_at": "2025-09-16T04:29:57.000000Z",`
+                `"updated_at": "2025-09-16T04:29:57.000000Z"`
+            `}`
+        `}`
+    `],`
+    `"first_page_url": "http://your_address/api/v1/user?page=1",`
+    `"from": 1,`
+    `"last_page": 6,`
+    `"last_page_url": "http://your_address/api/v1/user?page=6",`
+    `"links": [`
+        `{`
+            `"url": null,`
+            `"label": "&laquo; Previous",`
+            `"active": false`
+        `},`
+        `{`
+            `"url": "http://your_address/api/v1/user?page=1",`
+            `"label": "1",`
+            `"active": true`
+        `},`
+        `{`
+            `"url": "http://your_address/api/v1/user?page=2",`
+            `"label": "2",`
+            `"active": false`
+        `},`
+    `],`
+    `"next_page_url": "http://your_address/api/v1/user?page=2",`
+    `"path": "http://your_address/api/v1/user",`
+    `"per_page": 3,`
+    `"prev_page_url": null,`
+    `"to": 3,`
+    `"total": 17`
+`}`
+***
+> ### Atualizar
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|PATCH|/api/v1/user/{id}|Atualiza usuário filtrando por ID|
+> Parâmetros
+
+|Campo|Tipo|Observação|
+|-----|-----|-----|
+|name|string(100)||
+|email|string(64)||
+|password|string(60)||
+|repeatPassword|string(60)||
+|Profiles_id|int|1 - Administrador, 2 Usuário|
+
+> Exemplo de chamada
+
+`curl --location --request PATCH 'http://localhost:8000/api/v1/user/30' \`
+`--header 'Authorization: Bearer <token>' \`
+`--header 'Content-Type: application/x-www-form-urlencoded' \`
+`--data-urlencode 'name=User Teste' \`
+`--data-urlencode 'email=teste@aaaa.com' \`
+`--data-urlencode 'password=@Pass1234@' \`
+`--data-urlencode 'repeatPassword=@Pass1234@' \`
+`--data-urlencode 'profiles_id=2'`
+
+> Retorno esperado
+
+`{`
+    `"message": "Registro atualizado com sucesso"`
+`}`
+***
 
 ## Login
 > ### Logar
