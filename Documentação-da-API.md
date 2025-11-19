@@ -38,7 +38,7 @@ Veja abaixo a lista dos módulos/serviços que estão disponíveis para consumo 
 ## Tipo de Ameaça
 
 ## Usuários
-> CRIAR
+> ### Criar
 
 | Método | Rota | O que faz? |
 |------------|------------|------------|
@@ -73,7 +73,7 @@ Veja abaixo a lista dos módulos/serviços que estão disponíveis para consumo 
     `"id": 33`
 `}`
 ***
-> Listar
+> ### Listar
 
 | Método | Rota | O que faz? |
 |------------|------------|------------|
@@ -170,7 +170,7 @@ N/A
     `"total": 17`
 `}`
 ***
-> Deletar
+> ### Deletar
 
 | Método | Rota | O que faz? |
 |------------|------------|------------|
