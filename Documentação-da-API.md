@@ -38,6 +38,8 @@ Veja abaixo a lista dos módulos/serviços que estão disponíveis para consumo 
 ## Tipo de Ameaça
 
 ## Usuários
+> Criar
+
 | Método | Rota | O que faz? |
 |------------|------------|------------|
 |POST|/api/v1/user/|Cria novo usuário|
@@ -69,5 +71,102 @@ Veja abaixo a lista dos módulos/serviços que estão disponíveis para consumo 
     `"updated_at": "2025-11-19T20:37:36.000000Z",`
     `"created_at": "2025-11-19T20:37:36.000000Z",`
     `"id": 33`
+`}`
+***
+> Listar
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|GET|/api/v1/user/|Retorna usuários em paginação|
+> Parâmetros
+
+N/A
+
+> Exemplo de chamada
+
+curl --location 'http://your_address/api/v1/user/' \
+--header 'Authorization: Bearer <token>'
+
+> Retorno esperado
+
+`{`
+    `"current_page": 1,`
+    `"data": [`
+        `{`
+            `"id": 10,`
+            `"profiles_id": 1,`
+            `"name": "AAA testando",`
+            `"email": "aaa@aaa.com",`
+            `"updated_pass": 1,`
+            `"last_access": "2025-10-31 07:48:24",`
+            `"created_at": "2025-09-08T23:03:38.000000Z",`
+            `"updated_at": "2025-10-31T10:48:24.000000Z",`
+            `"profile": {`
+                `"id": 1,`
+                `"description": "Administrador",`
+                `"created_at": "2025-09-16T04:29:48.000000Z",`
+                `"updated_at": "2025-09-16T04:29:48.000000Z"`
+            `}`
+        `},`
+        `{`
+            `"id": 24,`
+            `"profiles_id": 2,`
+            `"name": "aaaaa",`
+            `"email": "aaaa@skposapoasosao.com",`
+            `"updated_pass": 0,`
+            `"last_access": null,`
+            `"created_at": "2025-09-17T21:04:12.000000Z",`
+            `"updated_at": "2025-11-12T23:56:55.000000Z",`
+            `"profile": {`
+                `"id": 2,`
+                `"description": "Usuário",`
+                `"created_at": "2025-09-16T04:29:57.000000Z",`
+                `"updated_at": "2025-09-16T04:29:57.000000Z"`
+            `}`
+        `},`
+        `{`
+            `"id": 31,`
+            `"profiles_id": 2,`
+            `"name": "aaatestewwww",`
+            `"email": "aateste@aaaa.com",`
+            `"updated_pass": 0,`
+            `"last_access": null,`
+            `"created_at": "2025-11-12T23:55:38.000000Z",`
+            `"updated_at": "2025-11-12T23:55:45.000000Z",`
+            `"profile": {`
+                `"id": 2,`
+                `"description": "Usuário",`
+                `"created_at": "2025-09-16T04:29:57.000000Z",`
+                `"updated_at": "2025-09-16T04:29:57.000000Z"`
+            `}`
+        `}`
+    `],`
+    `"first_page_url": "http://your_address/api/v1/user?page=1",`
+    `"from": 1,`
+    `"last_page": 6,`
+    `"last_page_url": "http://your_address/api/v1/user?page=6",`
+    `"links": [`
+        `{`
+            `"url": null,`
+            `"label": "&laquo; Previous",`
+            `"active": false`
+        `},`
+        `{`
+            `"url": "http://your_address/api/v1/user?page=1",`
+            `"label": "1",`
+            `"active": true`
+        `},`
+        `{`
+            `"url": "http://your_address/api/v1/user?page=2",`
+            `"label": "2",`
+            `"active": false`
+        `},`
+    `],`
+    `"next_page_url": "http://your_address/api/v1/user?page=2",`
+    `"path": "http://your_address/api/v1/user",`
+    `"per_page": 3,`
+    `"prev_page_url": null,`
+    `"to": 3,`
+    `"total": 17`
 `}`
 ***
