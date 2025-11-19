@@ -170,6 +170,38 @@ N/A
     `"total": 17`
 `}`
 ***
+> ### Atualizar
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|PATCH|/api/v1/user/{id}|Atualiza usuário filtrando por ID|
+> Parâmetros
+
+|Campo|Tipo|Observação|
+|-----|-----|-----|
+|name|string(100)||
+|email|string(64)||
+|password|string(60)||
+|repeatPassword|string(60)||
+|Profiles_id|int|1 - Administrador, 2 Usuário|
+
+> Exemplo de chamada
+
+`curl --location --request PATCH 'http://localhost:8000/api/v1/user/30' \`
+`--header 'Authorization: Bearer <token>' \`
+`--header 'Content-Type: application/x-www-form-urlencoded' \`
+`--data-urlencode 'name=User Teste' \`
+`--data-urlencode 'email=teste@aaaa.com' \`
+`--data-urlencode 'password=@Pass1234@' \`
+`--data-urlencode 'repeatPassword=@Pass1234@' \`
+`--data-urlencode 'profiles_id=2'`
+
+> Retorno esperado
+
+`{`
+    `"message": "Registro atualizado com sucesso"`
+`}`
+***
 > ### Deletar
 
 | Método | Rota | O que faz? |
@@ -188,5 +220,32 @@ N/A
 
 `{`
     `"message": "Registro deletado com sucesso"`
+`}`
+***
+> ### Obter Informações do Usuário
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|POST|/api/v1/me|Retorna informações do usuário logado|
+> Parâmetros
+
+N/A
+
+> Exemplo de chamada
+
+`curl --location 'http://localhost:8000/api/v1/me' \`
+`--header 'Authorization: Bearer <token>'`
+
+> Retorno esperado
+
+`{`
+    `"id": 1,`
+    `"profiles_id": 1,`
+    `"name": "Administrador",`
+    `"email": "admin@smartdetector.com",`
+    `"updated_pass": 1,`
+    `"last_access": "2025-11-19 17:25:05",`
+    `"created_at": "2025-09-03T23:16:30.000000Z",`
+    `"updated_at": "2025-11-19T20:25:05.000000Z"`
 `}`
 ***
