@@ -473,6 +473,149 @@ N/A
 ***
 
 ## Tipo de Ameaça
+> ### Criar
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|POST|/api/v1/type/|Cria nova tipo de ameaça|
+> Parâmetros
+
+|Campo|Tipo|
+|-----|-----|
+|description|string(65535)|
+
+> Exemplo de chamada
+
+`curl --location 'http://your_address/api/v1/type/' \`
+`--header 'Authorization: Bearer <token>' \`
+`--header 'Content-Type: application/x-www-form-urlencoded' \`
+`--data-urlencode 'description=Credential Stuffing'`
+
+> Retorno esperado
+
+`{`
+    `"description": "Credential Stuffing",`
+    `"updated_at": "2025-11-19T22:03:31.000000Z",`
+    `"created_at": "2025-11-19T22:03:31.000000Z",`
+    `"id": 13`
+`}`
+***
+> ### Listar
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|GET|/api/v1/type/|Retorna tipos de ameaças em paginação|
+> Parâmetros
+
+N/A
+
+> Exemplo de chamada
+
+`curl --location 'http://your_address/api/v1/type/' \`
+`--header 'Authorization: Bearer <token>'`
+
+> Retorno esperado
+
+{
+    "current_page": 1,
+    "data": [
+        {
+            "id": 1,
+            "description": "Brute Force",
+            "created_at": "2025-09-17T01:11:49.000000Z",
+            "updated_at": "2025-10-29T03:21:53.000000Z"
+        },
+        {
+            "id": 2,
+            "description": "SQL Injection",
+            "created_at": "2025-09-17T01:25:44.000000Z",
+            "updated_at": "2025-09-17T01:25:44.000000Z"
+        },
+        {
+            "id": 4,
+            "description": "Ransonware",
+            "created_at": "2025-09-17T02:00:19.000000Z",
+            "updated_at": "2025-09-17T02:00:19.000000Z"
+        }
+    ],
+    "first_page_url": "http://your_address/api/v1/type?page=1",
+    "from": 1,
+    "last_page": 2,
+    "last_page_url": "http://your_address/api/v1/type?page=2",
+    "links": [
+        {
+            "url": null,
+            "label": "&laquo; Previous",
+            "active": false
+        },
+        {
+            "url": "http://your_address/api/v1/type?page=1",
+            "label": "1",
+            "active": true
+        },
+        {
+            "url": "http://your_address/api/v1/type?page=2",
+            "label": "2",
+            "active": false
+        },
+        {
+            "url": "http://your_address/api/v1/type?page=2",
+            "label": "Next &raquo;",
+            "active": false
+        }
+    ],
+    "next_page_url": "http://your_address/api/v1/type?page=2",
+    "path": "http://your_address/api/v1/type",
+    "per_page": 3,
+    "prev_page_url": null,
+    "to": 3,
+    "total": 6
+}
+***
+> ### Atualizar
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|PATCH|/api/v1/type/{id}|Atualiza tipo de ameaça filtrando por ID|
+> Parâmetros
+
+|Campo|Tipo|Observação|
+|-----|-----|-----|
+|description|string(100)||
+
+> Exemplo de chamada
+
+`curl --location --request PATCH 'http://your_address/api/v1/type/12' \`
+`--header 'Authorization: Bearer <token> \`
+`--header 'Content-Type: application/x-www-form-urlencoded' \`
+`--data-urlencode 'description=Denial of Service'`
+
+> Retorno esperado
+
+`{`
+    `"message": "Registro atualizado com sucesso"`
+`}`
+***
+> ### Deletar
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|DELETE|/api/v1/type/{id}|Deleta tipo de ameaça filtrando por ID|
+> Parâmetros
+
+N/A
+
+> Exemplo de chamada
+
+`curl --location --request DELETE 'http://your_address/api/v1/type/12' \`
+`--header 'Authorization: Bearer <token>'`
+
+> Retorno esperado
+
+`{`
+    `"message": "Registro deletado com sucesso"`
+`}`
+***
 
 ## Usuários
 > ### Criar
