@@ -84,8 +84,8 @@ N/A
 
 > Exemplo de chamada
 
-curl --location 'http://your_address/api/v1/user/' \
---header 'Authorization: Bearer <token>'
+`curl --location 'http://your_address/api/v1/user/' \`
+`--header 'Authorization: Bearer <token>'`
 
 > Retorno esperado
 
@@ -168,5 +168,25 @@ curl --location 'http://your_address/api/v1/user/' \
     `"prev_page_url": null,`
     `"to": 3,`
     `"total": 17`
+`}`
+***
+> Deletar
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|DELETE|/api/v1/user/{id}|Deleta usuário filtrando por ID|
+> Parâmetros
+
+N/A
+
+> Exemplo de chamada
+
+`curl --location --request DELETE 'http://your_address/api/v1/user/33' \`
+`--header 'Authorization: Bearer <token>'`
+
+> Retorno esperado
+
+`{`
+    `"message": "Registro deletado com sucesso"`
 `}`
 ***
