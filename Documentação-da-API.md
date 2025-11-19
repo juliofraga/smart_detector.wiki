@@ -9,7 +9,7 @@ Veja abaixo a lista dos módulos/serviços que estão disponíveis para consumo 
 ## Eventos de Anomalias
 
 ## Login
-> login
+> ### LOGAR
 
 | Método | Rota | O que faz? |
 |------------|------------|------------|
@@ -38,7 +38,7 @@ Veja abaixo a lista dos módulos/serviços que estão disponíveis para consumo 
 ## Tipo de Ameaça
 
 ## Usuários
-> Criar
+> CRIAR
 
 | Método | Rota | O que faz? |
 |------------|------------|------------|
