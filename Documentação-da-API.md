@@ -185,6 +185,295 @@ N/A
 ***
 
 ## Cadastro de LLM's
+> ### Criar
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|POST|/api/v1/llm/|Cria nova LLM|
+> Parâmetros
+
+|Campo|Tipo|
+|-----|-----|
+|name|string(255)|
+|provider|string(255)|
+|model_id|string(255)|
+|api_base_url|string(255)|
+|api_key|string(65535)|
+|max_tokens|int|
+|default_temperature|decimal(3,2)|
+|context_length|int|
+|pricing_prompt_token|decimal(10,6)|
+|pricing_completion_token|decimal(10.6)|
+|notes|string(65535)|
+
+> Exemplo de chamada
+
+`curl --location 'http://your_address/api/v1/llm/' \`
+`--header 'Authorization: Bearer <token>' \`
+`--header 'Content-Type: application/x-www-form-urlencoded' \`
+`--data-urlencode 'name=LLM Teste' \`
+`--data-urlencode 'provider=Teste' \`
+`--data-urlencode 'model_id=model_teste' \`
+`--data-urlencode 'api_base_url=https://www.teste.com/api' \`
+`--data-urlencode 'api_key=teste123' \`
+`--data-urlencode 'max_tokens=10' \`
+`--data-urlencode 'default_temperature=0.1' \`
+`--data-urlencode 'context_length=10' \`
+`--data-urlencode 'pricing_prompt_token=1.00' \`
+`--data-urlencode 'pricing_completion_token=1.00' \`
+`--data-urlencode 'notes=Teste'`
+
+> Retorno esperado
+
+`{`
+    `"name": "LLM Teste",`
+    `"provider": "Teste",`
+    `"model_id": "model_teste",`
+    `"max_tokens": "10",`
+    `"default_temperature": "0.1",`
+    `"context_length": "10",`
+    `"pricing_prompt_token": "100",`
+    `"pricing_completion_token": "100",`
+    `"notes": "Teste",`
+    `"api_base_url": "https://www.teste.com/api",`
+    `"api_key": "eyJpdiI6IjQxekkwNDM1NTR1UU9ldWgvc21DeXc9PSIsInZhbHVlIjoiZmJjMlpic05jVXRYNCtSUkl6MTY4QT09IiwibWFjIjoiZmY3NGI0ZWU2YTFiNDBlMTUyOWVkOTJkM2Y1MjczMDcwNmUxMDA3ODdmYmEyN2RhNjMyMmNjN2Y2NWRjZWI2MSIsInRhZyI6IiJ9",`
+    `"updated_at": "2025-11-19T22:35:29.000000Z",`
+    `"created_at": "2025-11-19T22:35:29.000000Z",`
+    `"id": 5`
+`}`
+***
+> ### Listar
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|GET|/api/v1/llm/|Retorna LLM's em paginação|
+> Parâmetros
+
+N/A
+
+> Exemplo de chamada
+
+`curl --location 'http://your_address/api/v1/llm/' \`
+`--header 'Authorization: Bearer <token>'`
+
+> Retorno esperado
+
+`{`
+    `"current_page": 1,`
+    `"data": [`
+        `{`
+            `"id": 2,`
+            `"name": "Chat GPT",`
+            `"provider": "OpenAI",`
+            `"model_id": "gpt-4o-mini",`
+            `"api_base_url": "https://api.openai.com/v1/responses",`
+            `"api_key": "eyJpdiI6IklvMUhWakhQYjRkNmpGbDBtUEx6MHc9PSIsInZhbHVlIjoiN3pIcnR4WWI0d2h3ejJRZitLQWUzV2JrYnExUDBKWjJkM0M1WVpIaXJpYTFQblhxRGtITHBQTW1Rak9veUdhRks4TXEzbE4zK29JNlZLRVRncGVUUFd4TXR0TFk4MGp6TlhrU1VyL3NIbUFEeFR2YnduSW9VUFZyUjAvM3VxeGJvR0xPR2F4OEhOQzlHdjkyWXBTeUVFN1RtT252S2lSVERvK0M3Qmg4Y2FLR0s4aUR0eG5lVzAweFFGN0x0T0RmWjBUTDNRU2JlbytEVFd1a3Nib0NGc254cXMzQVZCbzZwS1RCRzZEaURTUT0iLCJtYWMiOiJjN2Y0ZGFlZTk4ZDg1ZThiNTllYzg4ZDEzM2JjODc4ODZhMmYwOTVjMjA1NjI2ZWE2MWRjMTU1NzU4ODQ2ZTMwIiwidGFnIjoiIn0=",`
+            `"max_tokens": 100,`
+            `"default_temperature": "0.00",`
+            `"context_length": 100,`
+            `"pricing_prompt_token": "1.000000",`
+            `"pricing_completion_token": "1.000000",`
+            `"notes": "Teste LLM",`
+            `"active": 1,`
+            `"created_at": "2025-11-13T23:30:00.000000Z",`
+            `"updated_at": "2025-11-19T01:05:01.000000Z"`
+        `},`
+        `{`
+            `"id": 3,`
+            `"name": "Gemini",`
+            `"provider": "Google",`
+            `"model_id": "gemini-1.5-pro",`
+            `"api_base_url": "https://generativelanguage.googleapis.com/v1beta",`
+            `"api_key": "eyJpdiI6IlRFeTM3VHE0ZkFzUWFTeUdSdUszZnc9PSIsInZhbHVlIjoiR21tVTN0bGo1emhtOVE1SjZGSUlNQT09IiwibWFjIjoiZjNlODI2NWJkNzYxNTkzNTI4YjNhM2I4MDUwNGY1N2FkZWM4MTIxMGQ5MGU3ZjQwNTgwZGUxMzQ2NjA5OWM5MCIsInRhZyI6IiJ9",`
+            `"max_tokens": 100,`
+            `"default_temperature": "0.10",`
+            `"context_length": 100,`
+            `"pricing_prompt_token": "1.000000",`
+            `"pricing_completion_token": "1.000000",`
+            `"notes": "Teste Gemini",`
+            `"active": 1,`
+            `"created_at": "2025-11-13T23:32:53.000000Z",`
+            `"updated_at": "2025-11-19T20:05:42.000000Z"`
+        `},`
+        `{`
+            `"id": 5,`
+            `"name": "LLM Teste",`
+            `"provider": "Teste",`
+            `"model_id": "model_teste",`
+            `"api_base_url": "https://www.teste.com/api",`
+            `"api_key": "eyJpdiI6IjQxekkwNDM1NTR1UU9ldWgvc21DeXc9PSIsInZhbHVlIjoiZmJjMlpic05jVXRYNCtSUkl6MTY4QT09IiwibWFjIjoiZmY3NGI0ZWU2YTFiNDBlMTUyOWVkOTJkM2Y1MjczMDcwNmUxMDA3ODdmYmEyN2RhNjMyMmNjN2Y2NWRjZWI2MSIsInRhZyI6IiJ9",`
+            `"max_tokens": 10,`
+            `"default_temperature": "0.10",`
+            `"context_length": 10,`
+            `"pricing_prompt_token": "100.000000",`
+            `"pricing_completion_token": "100.000000",`
+            `"notes": "Teste",`
+            `"active": 1,`
+            `"created_at": "2025-11-19T22:35:29.000000Z",`
+            `"updated_at": "2025-11-19T22:35:29.000000Z"`
+        `}`
+    `],`
+    `"first_page_url": "http://your_address/api/v1/llm?page=1",`
+    `"from": 1,`
+    `"last_page": 1,`
+    `"last_page_url": "http://your_address/api/v1/llm?page=1",`
+    `"links": [`
+        `{`
+            `"url": null,`
+            `"label": "&laquo; Previous",`
+            `"active": false`
+        `},`
+        `{`
+            `"url": "http://your_address/api/v1/llm?page=1",`
+            `"label": "1",`
+            `"active": true`
+        `},`
+        `{`
+            `"url": null,`
+            `"label": "Next &raquo;",`
+            `"active": false`
+        `}`
+    `],`
+    `"next_page_url": null,`
+    `"path": "http://your_address/api/v1/llm",`
+    `"per_page": 3,`
+    `"prev_page_url": null,`
+    `"to": 3,`
+    `"total": 3`
+`}`
+***
+> ### Listar Identificadores da LLM
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|GET|/api/v1/llm/identifiers|Retorna todos identificadores (id, name, provider, model_id) de todas as LLM’s|
+> Parâmetros
+
+N/A
+
+> Exemplo de chamada
+
+`curl --location 'http://your_address/api/v1/llm/identifiers' \`
+`--header 'Authorization: Bearer <token>'`
+
+> Retorno esperado
+
+`[`
+    `{`
+        `"id": 2,`
+        `"name": "Chat GPT",`
+        `"provider": "OpenAI",`
+        `"model_id": "gpt-4o-mini"`
+    `},`
+    `{`
+        `"id": 3,`
+        `"name": "Gemini",`
+        `"provider": "Google",`
+        `"model_id": "gemini-1.5-pro"`
+    `}`
+`]`
+***
+> ### Listar LLM Padrão
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|GET|/api/v1/llm/default|Retorna dados da LLM padrão|
+> Parâmetros
+
+N/A
+
+> Exemplo de chamada
+
+`curl --location 'http://your_address/api/v1/llm/default' \`
+`--header 'Authorization: Bearer <token>'`
+
+> Retorno esperado
+
+`[`
+    `{`
+        `"id": 2,`
+        `"name": "Chat GPT",`
+        `"provider": "OpenAI",`
+        `"model_id": "gpt-4o-mini",`
+        `"api_base_url": "https://api.openai.com/v1/responses",`
+        `"api_key": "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",`
+        `"max_tokens": 100,`
+        `"default_temperature": "0.00",`
+        `"context_length": 100,`
+        `"pricing_prompt_token": "1.000000",`
+        `"pricing_completion_token": "1.000000",`
+        `"notes": "Teste LLM",`
+        `"active": 1,`
+        `"created_at": "2025-11-13T23:30:00.000000Z",`
+        `"updated_at": "2025-11-19T01:05:01.000000Z"`
+    `}`
+`]`
+***
+> ### Atualizar
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|PATCH|/api/v1/llm/{id}|Atualiza LLM filtrando por ID|
+> Parâmetros
+
+|Campo|Tipo|
+|-----|-----|
+|name|string(255)|
+|provider|string(255)|
+|model_id|string(255)|
+|api_base_url|string(255)|
+|api_key|string(65535)|
+|max_tokens|int|
+|default_temperature|decimal(3,2)|
+|context_length|int|
+|pricing_prompt_token|decimal(10,6)|
+|pricing_completion_token|decimal(10.6)|
+|notes|string(65535)|
+
+> Exemplo de chamada
+
+`curl --location --request PATCH 'http://localhost:8000/api/v1/llm/5' \`
+`--header 'Authorization: Bearer <token>' \`
+`--header 'Content-Type: application/x-www-form-urlencoded' \`
+`--data-urlencode 'name=LLM Teste' \`
+`--data-urlencode 'provider=Teste 2' \`
+`--data-urlencode 'model_id=model_teste' \`
+`--data-urlencode 'api_base_url=https://www.teste.com/api' \`
+`--data-urlencode 'api_key=teste123' \`
+`--data-urlencode 'max_tokens=10' \`
+`--data-urlencode 'default_temperature=0.1' \`
+`--data-urlencode 'context_length=10' \`
+`--data-urlencode 'pricing_prompt_token=1.00' \`
+`--data-urlencode 'pricing_completion_token=1.00' \`
+`--data-urlencode 'notes=Teste'`
+
+> Retorno esperado
+
+`{`
+    `"message": "Registro atualizado com sucesso"`
+`}`
+***
+> ### Deletar
+
+| Método | Rota | O que faz? |
+|------------|------------|------------|
+|DELETE|/api/v1/llm/{id}|Deleta LLMfiltrando por ID|
+> Parâmetros
+
+N/A
+
+> Exemplo de chamada
+
+`curl --location --request DELETE 'http://your_address/api/v1/llm/5' \`
+`--header 'Authorization: Bearer <token>'`
+
+> Retorno esperado
+
+`{`
+    `"message": "Registro deletado com sucesso"`
+`}`
+***
+
 
 ## Classificação de Risco
 > ### Criar
