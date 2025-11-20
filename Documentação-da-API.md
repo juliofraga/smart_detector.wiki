@@ -643,7 +643,7 @@ N/A
 |type|text(65535)||
 |classification|string(100)||
 |event_date_time|timestamp|2025-11-18T18:55:20Z|
-|analysys|string(65535)||
+|analysys|string(65535)|Texto contendo a análise da IA|
 |intrusion_normal|string(10)|Valores aceitos: Intrusion, Normal ou ''|
 
 * Obs.: Os campos acima são os parâmetros padrões do sistema, se você cadastrar novos atributos de eventos, deve informá-los nessa chamada com o nome do campo que você criou e o valor, para que eles possam ser adicionados ao evento de anomalia.
