@@ -642,7 +642,7 @@ N/A
 |ip_address|string(15)||
 |type|text(65535)||
 |classification|string(100)||
-|event_date_time|timestamp|2025-11-18T18:55:20Z|
+|event_date_time|datetime|2025-11-18 18:55:20|
 |analysys|string(65535)|Texto contendo a análise da IA|
 |intrusion_normal|string(10)|Valores aceitos: Intrusion, Normal ou ''|
 
@@ -658,14 +658,14 @@ N/A
 `--data-urlencode 'type=Brute Force' \`
 `--data-urlencode 'classification=Alto' \`
 `--data-urlencode 'analysys=Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.' \`
-`--data-urlencode 'event_date_time=2025-11-18T18:55:20Z'`
+`--data-urlencode 'event_date_time=2025-11-18 18:55:20'`
 
 > Retorno esperado
 
 `{`
     `"description": "Event Test",`
     `"ip_address": "192.168.0.250",`
-    `"event_date_time": "2025-11-18T21:55:20.000000Z",`
+    `"event_date_time": "2025-11-18 21:55:20",`
     `"intrusion_normal": "Intrusion",`
     `"classifications_id": 3,`
     `"analysys_id": 1469,`
@@ -714,7 +714,7 @@ N/A
         `"id": 1569,`
         `"description": "Event Test",`
         `"ip_address": "192.168.0.250",`
-        `"event_date_time": "2025-11-19T21:55:20.000000Z",`
+        `"event_date_time": "2025-11-19 21:55:20",`
         `"created_at": "2025-11-19T21:18:44.000000Z",`
         `"classifications_id": 3,`
         `"analysys_id": 1470,`
@@ -763,7 +763,7 @@ N/A
     `"id": 1569,`
     `"description": "Event Test",`
     `"ip_address": "192.168.0.250",`
-    `"event_date_time": "2025-11-19T21:55:20.000000Z",`
+    `"event_date_time": "2025-11-19 21:55:20",`
     `"created_at": "2025-11-19T21:18:44.000000Z",`
     `"classifications_id": 3,`
     `"analysys_id": 1470,`
@@ -814,7 +814,7 @@ N/A
             `"id": 1569,`
             `"description": "Event Test",`
             `"ip_address": "192.168.0.250",`
-            `"event_date_time": "2025-11-19T21:55:20.000000Z",`
+            `"event_date_time": "2025-11-19 21:55:20",`
             `"created_at": "2025-11-19T21:18:44.000000Z",`
             `"classifications_id": 3,`
             `"analysys_id": 1470,`
@@ -845,7 +845,7 @@ N/A
             `"id": 1565,`
             `"description": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Dolor sit amet consectetur adipiscing elit quisque faucibus.",`
             `"ip_address": "192.168.0.250",`
-            `"event_date_time": "2025-11-18T21:55:20.000000Z",`
+            `"event_date_time": "2025-11-18 21:55:20",`
             `"created_at": "2025-11-19T21:07:39.000000Z",`
             `"classifications_id": 3,`
             `"analysys_id": 1466,`
@@ -871,7 +871,7 @@ N/A
             `"id": 1566,`
             `"description": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Dolor sit amet consectetur adipiscing elit quisque faucibus.",`
             `"ip_address": "192.168.0.250",`
-            `"event_date_time": "2025-11-18T21:55:20.000000Z",`
+            `"event_date_time": "2025-11-18 21:55:20",`
             `"created_at": "2025-11-19T21:07:48.000000Z",`
             `"classifications_id": null,`
             `"analysys_id": 1467,`
