@@ -4,7 +4,7 @@ O **Smart Detector** utiliza **MySQL/MariaDB** para armazenar:
 
 - Usuários (com senha criptografada e perfil de acesso)  
 - Histórico de eventos (com filtros e paginação)  
-- Classificações de risco, tipos de ameaça e LLM's
+- Classificações de risco, tipos de ameaça, atributos de eventos e LLM's
 - Configurações do sistema
 
 📌 Abaixo vemos o modelo Entidade-Relacionamento do sistema.
