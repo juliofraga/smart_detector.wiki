@@ -9,7 +9,8 @@ O **Smart Detector** é composto por:
 
 ## 🔹 Diagramas incluídos:
 - Caso de Uso
-<img width="600" height="580" alt="image" src="https://github.com/user-attachments/assets/ba6bae6f-0e8f-40d6-82e6-80bf92b1f297" />
+<img width="600" height="845" alt="image" src="https://github.com/user-attachments/assets/0cd1a40f-7b89-4726-a527-844d84bad5ac" />
+
 
 - Sequência
 <img width="800" height="1200" alt="image" src="https://github.com/user-attachments/assets/4a1d56f8-d24c-4b3e-a63a-23e99221e6fc" />
