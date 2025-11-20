@@ -11,12 +11,11 @@ O **Smart Detector** é composto por:
 - Caso de Uso
 <img width="600" height="845" alt="image" src="https://github.com/user-attachments/assets/0cd1a40f-7b89-4726-a527-844d84bad5ac" />
 
-
 - Sequência
 <img width="800" height="1200" alt="image" src="https://github.com/user-attachments/assets/4a1d56f8-d24c-4b3e-a63a-23e99221e6fc" />
 
 - Componentes
-<img width="750" height="650" alt="image" src="https://github.com/user-attachments/assets/2133f8eb-53d7-4334-8b76-92355849838d" />
+<img width="1039" height="751" alt="image" src="https://github.com/user-attachments/assets/43a4f0d7-6512-47ed-b53b-da89cf5a89ec" />
 
 - Classes
 <img width="800" height="680" alt="image" src="https://github.com/user-attachments/assets/a6ce80b0-dccb-4b51-bcd7-1c2b93d57314" />
