@@ -11,3 +11,4 @@ Aqui você encontrará informações detalhadas sobre requisitos, arquitetura, b
 - [Banco de Dados](./Banco-de-Dados)
 - [Protótipos](./Protótipos)
 - [Otimizações](./Otimizações)
+- [Exemplo de IDS](./Exemplo-de-IDS)
