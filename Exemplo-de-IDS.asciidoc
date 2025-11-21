@@ -1,0 +1,194 @@
+"""
+IDS real dataset analyzer + event sender
+---------------------------------------
+Este script:
+1. Carrega o dataset KDD Cup 99.
+2. Filtra apenas registros do tipo Intrusão.
+3. Obtém token de autenticação.
+4. Envia somente 10 eventos de intrusão.
+"""
+
+import requests
+from sklearn.datasets import fetch_kddcup99
+import pandas as pd
+import random
+from datetime import datetime
+
+# ----------------------------------------------------
+# CONFIGURAÇÕES
+# ----------------------------------------------------
+LOGIN_URL = "http://your_address/api/login"
+EVENT_URL = "http://your_address/api/v1/event/"
+LOGIN_EMAIL = "your@email.com"
+LOGIN_PASSWORD = "your_password"
+
+LIMIT_INTRUSIONS = 10  # enviar apenas 10 intrusões
+
+# ----------------------------------------------------
+# FUNÇÃO: OBTER TOKEN
+# ----------------------------------------------------
+def get_token():
+    payload = {
+        "email": LOGIN_EMAIL,
+        "password": LOGIN_PASSWORD,
+    }
+
+    headers = {"Content-Type": "application/x-www-form-urlencoded"}
+
+    resp = requests.post(LOGIN_URL, data=payload, headers=headers)
+    resp.raise_for_status()
+
+    data = resp.json()
+    token = data.get("token") or data.get("access_token")
+
+    if not token:
+        raise ValueError("Resposta de login não possui token válido.")
+
+    print("Token obtido com sucesso.")
+    return token
+
+# ----------------------------------------------------
+# CLASSIFICAÇÃO ALEATÓRIA
+# ----------------------------------------------------
+def random_classification():
+    return random.choice(["Baixo", "Médio", "Alto"])
+
+# ----------------------------------------------------
+# CLASSIFICAÇÃO MAPEADA
+# ----------------------------------------------------
+def classify_risk(attack: str) -> str:
+    attack = attack.lower()
+
+    high = {"neptune", "smurf", "teardrop", "mailbomb", "pod", "land"}
+    medium = {"portsweep", "ipsweep", "satan", "nmap"}
+    low = {"normal", "back", "warezclient", "warezmaster"}
+
+    if attack in high:
+        return "Alto"
+    elif attack in medium:
+        return "Médio"
+    elif attack in low:
+        return "Baixo"
+    return "Médio"
+
+# ----------------------------------------------------
+# GERANDO DESCRIÇÃO
+# ----------------------------------------------------
+def generate_description(row, attack_name: str) -> str:
+    proto = row.get("protocol_type", "unknown")
+    service = row.get("service", "unknown")
+    flag = row.get("flag", "unknown")
+
+    duration = row.get("duration", None)
+    src_bytes = row.get("src_bytes", None)
+    dst_bytes = row.get("dst_bytes", None)
+
+    desc = f"Detected {attack_name} attack using {proto.upper()} protocol targeting service '{service}'. "
+
+    if flag.lower() in ["sf"]:
+        desc += "The connection was successful and normal according to TCP flags. "
+    elif flag.lower() in ["rej"]:
+        desc += "The connection was rejected by the target host. "
+    elif flag.lower() in ["rstos0"]:
+        desc += "The remote host reset the connection unexpectedly. "
+    elif flag.lower() in ["rstr"]:
+        desc += "The source terminated the connection abruptly. "
+    else:
+        desc += f"The connection flag was '{flag}'. "
+
+    if duration is not None:
+        if duration == 0:
+            desc += "The connection was extremely short, indicating automated traffic. "
+        elif duration > 10:
+            desc += f"The connection lasted {duration} seconds, which is unusually long. "
+
+    if src_bytes is not None and dst_bytes is not None:
+        if src_bytes > 10000:
+            desc += "Large amount of data was sent by the source. "
+        if dst_bytes > 10000:
+            desc += "The target responded with a high volume of data. "
+        if src_bytes == 0 and dst_bytes > 0:
+            desc += "The source sent no data but received data, indicating probing behavior. "
+
+    return desc.strip()
+
+# ----------------------------------------------------
+# CLASSIFICANDO ATAQUE
+# ----------------------------------------------------
+def map_attack_type(label: str) -> str:
+    if not isinstance(label, str):
+        return "Intrusion"
+
+    attack = label.replace(".", "").lower()
+
+    if attack == "normal":
+        return "Normal" 
+
+    return attack
+
+# ----------------------------------------------------
+# FUNÇÃO PRINCIPAL
+# ----------------------------------------------------
+def main():
+    print("Carregando dataset KDD Cup 99...")
+    raw = fetch_kddcup99(as_frame=True)
+    df = raw.frame.copy()
+
+    # Detecta automaticamente a coluna de label
+    for col in df.columns:
+        if "label" in col.lower():
+            df = df.rename(columns={col: "target"})
+            break
+
+    print("Filtrando apenas intrusões...")
+
+    # Converte bytes para string
+    df["target"] = df["target"].apply(lambda x: x.decode() if isinstance(x, bytes) else x)
+
+    # Filtra apenas linhas que não são "normal."
+    intrusions = df[df["target"] != "normal."]
+
+    print(f"Total de intrusões encontradas: {len(intrusions)}")
+
+    # Pega apenas as 10 primeiras intrusões
+    intrusions = intrusions.head(LIMIT_INTRUSIONS)
+
+    # Obter token
+    token = get_token()
+
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/x-www-form-urlencoded",
+    }
+
+    print(f"Enviando {LIMIT_INTRUSIONS} intrusões...")
+
+    for idx, row in intrusions.iterrows():
+        label = row["target"]
+
+        attack_type = map_attack_type(label)
+        classification = classify_risk(attack_type)
+
+        description = generate_description(row, attack_type)
+
+        payload = {
+            "description": description,
+            "ip_address": f"192.168.0.{random.randint(10,250)}",
+            "type": attack_type,
+            "classification": classification,
+            "analysys": "Análise automática do IDS usando dataset KDD. Nenhuma IA utilizada no momento.",
+            "event_date_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "intrusion_normal": "Intrusion",
+        }
+
+        try:
+            resp = requests.post(EVENT_URL, data=payload, headers=headers)
+            print(f"[OK] Enviado registro {idx}: status={resp.status_code}")
+        except Exception as e:
+            print(f"[ERRO] Falha ao enviar registro {idx}: {e}")
+
+    print("Processo concluído.")
+
+
+if __name__ == "__main__":
+    main()
